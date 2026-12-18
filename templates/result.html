@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MRI Analysis Results | NeuroScan AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="brand">
+            <span class="logo">✚</span>
+            NeuroScan AI
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#performance">Performance</a>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <span class="tag">
+                ANALYSIS COMPLETED
+            </span>
+
+            <h1>MRI Classification Results</h1>
+
+            <p>Uploaded file: {{ filename }}</p>
+
+        </section>
+
+        {% if disagreement %}
+
+        <div class="warning-message">
+
+            The binary and multiclass predictions
+            disagree. The result should be considered
+            uncertain and must not be used for diagnosis.
+
+        </div>
+
+        {% endif %}
+
+        <section class="panel">
+
+            <h2>Image Preprocessing Results</h2>
+
+            <div class="image-grid">
+
+                <div class="image-card">
+                    <img src="{{ original_image }}"
+                         alt="Original MRI">
+                    <h3>Original MRI</h3>
+                </div>
+
+                <div class="image-card">
+                    <img src="{{ resized_image }}"
+                         alt="Resized MRI">
+                    <h3>Resized Image</h3>
+                </div>
+
+                <div class="image-card">
+                    <img src="{{ gaussian_image }}"
+                         alt="Gaussian filtered MRI">
+                    <h3>Gaussian Filter</h3>
+                </div>
+
+                <div class="image-card">
+                    <img src="{{ enhanced_image }}"
+                         alt="CLAHE enhanced MRI">
+                    <h3>CLAHE Enhancement</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="result-grid">
+
+            <div class="panel result-card">
+
+                <h3>Binary Classification</h3>
+
+                <h2 class="prediction-text">
+                    {{ binary_result }}
+                </h2>
+
+                <p>Model tumor probability</p>
+
+                <strong class="large-value">
+                    {{ tumor_probability }}%
+                </strong>
+
+            </div>
+
+            <div class="panel result-card">
+
+                <h3>Multiclass Classification</h3>
+
+                <h2 class="prediction-text">
+                    {{ predicted_class }}
+                </h2>
+
+                <p>Model prediction confidence</p>
+
+                <strong class="large-value">
+                    {{ confidence }}%
+                </strong>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Classification Probabilities</h2>
+
+            {% for item in class_probabilities %}
+
+            <div class="probability-item">
+
+                <div class="probability-label">
+
+                    <span>{{ item.name }}</span>
+
+                    <strong>{{ item.value }}%</strong>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"
+                         style="width: {{ item.value }}%">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Predicted Category Information</h2>
+
+            <h3>{{ predicted_class }}</h3>
+
+            <p>{{ disease_information }}</p>
+
+            <p class="muted">
+                Prediction confidence is not the same
+                as clinical certainty or overall
+                model accuracy.
+            </p>
+
+        </section>
+
+        <section class="result-grid">
+
+            <div class="stat-card">
+                <h3>Binary Testing Accuracy</h3>
+                <strong>
+                    {{ "%.2f"|format(binary_accuracy) }}%
+                </strong>
+            </div>
+
+            <div class="stat-card">
+                <h3>Multiclass Testing Accuracy</h3>
+                <strong>
+                    {{ "%.2f"|format(multiclass_accuracy) }}%
+                </strong>
+            </div>
+
+        </section>
+
+        <div class="actions">
+
+            <a href="/" class="primary-button">
+                Analyze Another Image
+            </a>
+
+            <button onclick="window.print()"
+                    class="secondary-button">
+
+                Print Result
+
+            </button>
+
+        </div>
+
+        <div class="disclaimer">
+
+            This result is generated by an academic
+            AI model and is not a medical diagnosis.
+            A qualified medical professional must
+            interpret clinical MRI scans.
+
+        </div>
+
+    </main>
+
+    <footer>
+        NeuroScan AI | Brain Tumor Detection System
+    </footer>
+
+</body>
+
+</html>

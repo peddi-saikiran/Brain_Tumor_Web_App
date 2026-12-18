@@ -1,0 +1,48 @@
+{
+    "model_name": "EfficientNetB3",
+    "image_size": 300,
+    "input_shape": [
+        300,
+        300,
+        3
+    ],
+    "class_names": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+    ],
+    "number_of_classes": 4,
+    "no_tumor_index": 2,
+    "binary_classes": {
+        "0": "No Tumor",
+        "1": "Tumor"
+    },
+    "binary_threshold": 0.5,
+    "input_pixel_range": [
+        0,
+        255
+    ],
+    "preprocessing": {
+        "grayscale": true,
+        "resize_interpolation": "INTER_AREA",
+        "gaussian_kernel": [
+            3,
+            3
+        ],
+        "clahe_clip_limit": 2.0,
+        "clahe_tile_grid_size": [
+            8,
+            8
+        ],
+        "output_channels": 3
+    },
+    "output_names": [
+        "binary_output",
+        "multiclass_output"
+    ],
+    "binary_accuracy": 0.9563014566181127,
+    "multiclass_accuracy": 0.8125395820139328,
+    "tensorflow_version": "2.21.0",
+    "keras_version": "3.15.1"
+}
